@@ -1,0 +1,30 @@
+[Unit]
+Description=PDU Power Control Service
+Requires=spiders-aeronmd.service
+
+[Service]
+User=rtc
+Slice=rtc.slice
+UMask=0000
+Type=notify
+TimeoutStartSec=300
+WorkingDirectory=/opt/spiders/bin
+
+Environment=AERON_DIR='/dev/shm/aeron-rtc'
+Environment=SUB_CONTROL_URI='aeron:ipc'
+Environment=SUB_CONTROL_STREAM=2111
+Environment=PUB_STATUS_URI='aeron:ipc'
+Environment=PUB_STATUS_STREAM=2112
+Environment=PDU_ADDRESS='10.200.0.110'
+Environment=PDU_READ_COMMUNITY='public'
+Environment=PDU_WRITE_COMMUNITY='private'
+Environment=JULIA_PROJECT=/opt/spiders/device-pdu/
+Environment=JULIA_NUM_THREADS=1
+Environment=OPENBLAS_NUM_THREADS=1
+ExecStart=/opt/julia/bin/julia -e "using PDUService; PDUService.main(ARGS)"
+NotifyAccess=all
+AllowedCPUs=28
+CPUAffinity=28
+
+[Install]
+WantedBy=multi-user.target

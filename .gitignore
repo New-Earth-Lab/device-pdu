@@ -1,0 +1,29 @@
+# Julia
+/deps/build.log
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+/docs/build/
+
+# Build artifacts / compiled
+build/
+*.o
+*.so
+*.dylib
+*.dll
+*.a
+
+# Data / large binaries
+*.fits
+*.gif
+*.mat
+*.npy
+
+# Editor / OS
+.*.swp
+*~
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc

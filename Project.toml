@@ -1,0 +1,18 @@
+name = "PDUService"
+uuid = "a8f4c2b1-3e5d-4a6f-9c8b-7d2e1f3a5b4c"
+
+[deps]
+Aeron = "42ac8a32-990f-4d8c-aece-52d731103226"
+Hsm = "8e6e8f70-f28c-415d-b881-3282d03f8261"
+RTCBlock = "7cdd706b-019a-4a3b-a434-76f5582fd181"
+SimpleBinaryEncoding = "165d4630-7e21-4626-b3c2-016fbf5108c4"
+SpidersMessageEncoding = "25d647a0-ef7d-4da3-8ba8-11abaa3d526c"
+StaticStrings = "4db0a0c5-418a-4e1d-8806-cb305fe13294"
+
+[compat]
+Aeron = "2.0.0"
+Hsm = "0.2.1"
+RTCBlock = "0.1.0"
+SimpleBinaryEncoding = "3.0.0"
+SpidersMessageEncoding = "3.1.2"
+StaticStrings = "0.2.6"
